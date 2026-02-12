@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Aditya Lolla – Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0ede6;
+    --muted: rgba(240,237,230,0.45);
+    --accent: #e8ff47;
+    --accent2: #ff6b35;
+    --card-bg: #141414;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.35;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 48px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent); color: var(--bg); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 0;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 64px 80px 80px;
+    position: relative;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 8vw, 112px);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .hero-name span { color: var(--accent); }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 3.5vw, 46px);
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 36px;
+    line-height: 1;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.8;
+    margin-bottom: 52px;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 20px;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: #d4eb2a; transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { color: var(--text); border-color: var(--text); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+  }
+  .hero-photo-wrap {
+    width: 100%;
+    background: var(--bg3);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-photo-placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 60px;
+    background: linear-gradient(160deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+    position: relative;
+  }
+  .hero-photo-placeholder::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 60% 30%, rgba(232,255,71,0.06) 0%, transparent 60%);
+  }
+  .avatar-initials {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--accent);
+    margin-bottom: 24px;
+    position: relative; z-index: 1;
+  }
+  .hero-photo-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    position: relative; z-index: 1;
+  }
+  .hero-photo-subtitle {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+    position: relative; z-index: 1;
+  }
+  .hero-photo-badge {
+    position: absolute;
+    top: 32px; left: 32px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 2px;
+    z-index: 2;
+  }
+
+  /* ── STATS ── */
+  .stats-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-item {
+    padding: 52px 48px;
+    border-right: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 60px; height: 2px;
+    background: var(--accent);
+    transition: width 0.4s;
+  }
+  .stat-item:hover::before { width: 100%; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 1;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+    background: var(--bg2);
+  }
+  .ticker-inner {
+    display: flex;
+    width: max-content;
+    animation: ticker 28s linear infinite;
+  }
+  .ticker-inner:hover { animation-play-state: paused; }
+  .ticker-item {
+    white-space: nowrap;
+    padding: 0 48px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 48px;
+  }
+  .ticker-item::after {
+    content: '✦';
+    color: var(--accent);
+    font-size: 14px;
+  }
+  @keyframes ticker { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 100px 80px; }
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 64px;
+  }
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 68px);
+    line-height: 1;
+    letter-spacing: 0.03em;
+  }
+  .section-link {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: all 0.2s;
+  }
+  .section-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    border: 1px solid var(--border);
+  }
+  .project-card {
+    background: var(--card-bg);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .project-card:hover { background: var(--bg3); }
+  .project-card::after {
+    content: '→';
+    position: absolute;
+    top: 32px; right: 32px;
+    font-size: 18px;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all 0.3s;
+  }
+  .project-card:hover::after { opacity: 1; transform: translateX(0); }
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    margin-bottom: 20px;
+  }
+  .project-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+    line-height: 1.1;
+  }
+  .project-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .project-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .tag-accent {
+    border-color: rgba(232,255,71,0.3);
+    color: var(--accent);
+    background: rgba(232,255,71,0.04);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg2); }
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 48px 0;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute; left: 0; bottom: -1px;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.5s;
+  }
+  .exp-item:hover::before { width: 100%; }
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    padding-top: 4px;
+    text-transform: uppercase;
+  }
+  .exp-right {}
+  .exp-company {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .exp-role {
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .exp-bullets li {
+    font-size: 14px;
+    color: var(--muted);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '–';
+    position: absolute; left: 0;
+    color: var(--accent);
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    border: 1px solid var(--border);
+  }
+  .skill-category {
+    background: var(--card-bg);
+    padding: 36px 30px;
+    border-right: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .skill-category:last-child { border-right: none; }
+  .skill-category:hover { background: var(--bg3); }
+  .skill-cat-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .skill-list li {
+    font-size: 14px;
+    color: var(--muted);
+    padding-left: 14px;
+    position: relative;
+    transition: color 0.2s;
+  }
+  .skill-list li:hover { color: var(--text); }
+  .skill-list li::before {
+    content: '›';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--bg2);
+    position: relative;
+    overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,255,71,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-left {}
+  .contact-tagline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 4vw, 58px);
+    line-height: 1.05;
+    letter-spacing: 0.03em;
+    margin-bottom: 24px;
+  }
+  .contact-tagline span { color: var(--accent); }
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 48px;
+  }
+  .contact-info-item {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .contact-info-item a:hover { color: var(--accent); }
+  .contact-icon {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 2px;
+    font-size: 14px;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+  .contact-right {}
+  .form-grid { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 14px 16px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    resize: vertical;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--accent);
+  }
+  .form-group select option { background: var(--bg3); }
+  .form-group textarea { min-height: 120px; }
+  .btn-submit {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 4px;
+  }
+  .btn-submit:hover { background: #d4eb2a; transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 32px 80px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .footer-links {
+    display: flex; gap: 28px; list-style: none;
+  }
+  .footer-links a {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--text); }
+  .footer-copy {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 18px 28px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 380px; }
+    .hero-left { padding: 60px 28px; }
+    .stats-section { grid-template-columns: 1fr 1fr; }
+    .stats-section .stat-item:nth-child(2) { border-right: none; }
+    section { padding: 72px 28px; }
+    .projects-grid { grid-template-columns: 1fr 1fr; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    footer { padding: 28px; flex-direction: column; gap: 16px; text-align: center; }
+    .exp-item { grid-template-columns: 1fr; gap: 12px; }
+  }
+  @media (max-width: 640px) {
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .stats-section { grid-template-columns: 1fr; }
+    .stats-section .stat-item { border-right: none; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AL</div>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Let's Talk</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-left fade-in">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1 class="hero-name">Aditya<br><span>Lolla</span></h1>
+    <p class="hero-title">Full-Stack Software Engineer</p>
+    <p class="hero-desc">
+      Computer Science student at SJSU building high-performance backend systems, AI-powered applications, and scalable cloud infrastructure. Passionate about engineering elegant solutions to complex problems.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#projects">View Projects →</a>
+      <a class="btn-secondary" href="https://github.com/adityalolla" target="_blank">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-placeholder">
+        <div class="hero-photo-badge">SJSU · CS · 3.9 GPA</div>
+        <div class="avatar-initials">AL</div>
+        <p class="hero-photo-name">Aditya Jayarama Lolla</p>
+        <p class="hero-photo-subtitle">San Jose, California</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stat-item fade-in">
+    <div class="stat-num"><span>2</span>+</div>
+    <div class="stat-label">Years of Experience</div>
+  </div>
+  <div class="stat-item fade-in">
+    <div class="stat-num"><span>3</span>+</div>
+    <div class="stat-label">Projects Completed</div>
+  </div>
+  <div class="stat-item fade-in">
+    <div class="stat-num"><span>3.9</span></div>
+    <div class="stat-label">GPA at SJSU</div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <div class="ticker-item">Java · Spring Boot</div>
+    <div class="ticker-item">Python · Flask · FastAPI</div>
+    <div class="ticker-item">AWS · Docker · CI/CD</div>
+    <div class="ticker-item">Machine Learning · LLMs</div>
+    <div class="ticker-item">React.js · Angular.js</div>
+    <div class="ticker-item">MySQL · PostgreSQL · Redis</div>
+    <div class="ticker-item">Java · Spring Boot</div>
+    <div class="ticker-item">Python · Flask · FastAPI</div>
+    <div class="ticker-item">AWS · Docker · CI/CD</div>
+    <div class="ticker-item">Machine Learning · LLMs</div>
+    <div class="ticker-item">React.js · Angular.js</div>
+    <div class="ticker-item">MySQL · PostgreSQL · Redis</div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-in">
+    <div>
+      <p class="section-tag">Selected Work</p>
+      <h2 class="section-title">Recent Projects</h2>
+    </div>
+    <a class="section-link" href="https://github.com/adityalolla" target="_blank">View All on GitHub →</a>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card fade-in">
+      <div class="project-num">01</div>
+      <h3 class="project-name">Full-Stack Enterprise Dashboard</h3>
+      <p class="project-desc">Robust RESTful API using Spring Boot and Hibernate ORM with complex dependency injection. Responsive Angular.js client consuming real-time data via RxJS observables. Sub-100ms MySQL query performance on AWS RDS.</p>
+      <div class="project-tags">
+        <span class="tag tag-accent">Java</span>
+        <span class="tag tag-accent">Spring Boot</span>
+        <span class="tag">Angular.js</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">AWS</span>
+      </div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-num">02</div>
+      <h3 class="project-name">Reasoning OCR System</h3>
+      <p class="project-desc">Custom YOLOv5s object detection model trained on noisy document datasets. CNN-based text detection pipeline combined with Gemini API for semantic verification. Dockerized deployment handling 1,000+ daily requests.</p>
+      <div class="project-tags">
+        <span class="tag tag-accent">Python</span>
+        <span class="tag tag-accent">PyTorch</span>
+        <span class="tag">YOLOv5s</span>
+        <span class="tag">Docker</span>
+        <span class="tag">AWS EC2</span>
+        <span class="tag">Gemini API</span>
+      </div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-num">03</div>
+      <h3 class="project-name">Yfinance Analytics Platform</h3>
+      <p class="project-desc">Low-latency financial analytics backend capable of processing 1M+ records with sub-second retrieval via Redis look-aside caching. ETL pipeline parallelized with pandas/NumPy for 300% throughput increase.</p>
+      <div class="project-tags">
+        <span class="tag tag-accent">Python</span>
+        <span class="tag tag-accent">Flask</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Redis</span>
+        <span class="tag">AWS S3</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <div>
+      <p class="section-tag">Career</p>
+      <h2 class="section-title">Experience</h2>
+    </div>
+  </div>
+  <div class="exp-list">
+    <div class="exp-item fade-in">
+      <div class="exp-date">Jun 2025<br>– Aug 2025</div>
+      <div class="exp-right">
+        <div class="exp-company">EON — San Diego, CA</div>
+        <div class="exp-role">Full-Stack Software Engineering Intern</div>
+        <ul class="exp-bullets">
+          <li>Architected high-throughput RESTful backend services using Java and Spring Boot with MVC architecture to deliver real-time data streams.</li>
+          <li>Optimized SQL query execution plans and connection pooling, reducing API response latency by 40% for data-intensive endpoints.</li>
+          <li>Engineered a secure payment microservice integrating Stripe API with idempotent transaction logic, achieving 99.9% availability.</li>
+          <li>Designed scalable infrastructure supporting asynchronous data sync for 500+ concurrent users via non-blocking I/O patterns.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-date">Mar 2025<br>– Jun 2025</div>
+      <div class="exp-right">
+        <div class="exp-company">Homie AI — San Francisco, CA</div>
+        <div class="exp-role">Growth Intern (Software & Data)</div>
+        <ul class="exp-bullets">
+          <li>Developed a backend generation engine leveraging OpenAI GPT-4 APIs with advanced few-shot learning pipelines to automate content creation.</li>
+          <li>Built a scalable distributed outreach system with custom templating logic, saving 70+ engineering hours weekly.</li>
+          <li>Implemented data aggregation pipelines tracking campaign analytics across 1,000+ institutions for data-driven optimization.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-date">Expected<br>May 2027</div>
+      <div class="exp-right">
+        <div class="exp-company">San Jose State University</div>
+        <div class="exp-role">B.S. Computer Science — GPA: 3.9</div>
+        <ul class="exp-bullets">
+          <li>Relevant coursework: Data Structures & Algorithms, Artificial Intelligence, Machine Learning, Database Systems, Software Engineering, Operating Systems.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <div>
+      <p class="section-tag">Toolkit</p>
+      <h2 class="section-title">Technical Skills</h2>
+    </div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-category fade-in">
+      <div class="skill-cat-title">Languages</div>
+      <ul class="skill-list">
+        <li>Java</li>
+        <li>Python</li>
+        <li>JavaScript / TypeScript</li>
+        <li>SQL (MySQL, PostgreSQL)</li>
+        <li>Bash, HTML/CSS</li>
+      </ul>
+    </div>
+    <div class="skill-category fade-in">
+      <div class="skill-cat-title">Frameworks</div>
+      <ul class="skill-list">
+        <li>Spring Boot</li>
+        <li>Angular.js / React.js</li>
+        <li>Flask / FastAPI / Node.js</li>
+        <li>PyTorch / YOLOv5</li>
+        <li>LangChain</li>
+      </ul>
+    </div>
+    <div class="skill-category fade-in">
+      <div class="skill-cat-title">Cloud / DevOps</div>
+      <ul class="skill-list">
+        <li>AWS (EC2, S3, RDS, Lambda)</li>
+        <li>Docker</li>
+        <li>CI/CD Pipelines</li>
+        <li>Git / Postman</li>
+        <li>Linux / Unix</li>
+      </ul>
+    </div>
+    <div class="skill-category fade-in">
+      <div class="skill-cat-title">AI / ML</div>
+      <ul class="skill-list">
+        <li>LLM Integration (OpenAI, Gemini)</li>
+        <li>Computer Vision</li>
+        <li>RAG Architectures</li>
+        <li>Model Training (YOLO)</li>
+        <li>Few-shot Learning</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left fade-in">
+      <p class="section-tag">Get In Touch</p>
+      <h2 class="contact-tagline">Let's Work<br><span>Together</span></h2>
+      <p style="color: var(--muted); font-size: 15px; max-width: 400px; line-height: 1.8;">
+        I'm currently open to full-time roles, internships, and freelance projects. If you have something interesting in mind, let's connect.
+      </p>
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <div class="contact-icon">✉</div>
+          <a href="mailto:Venkatadityajayarama.lolla@sjsu.edu">Venkatadityajayarama.lolla@sjsu.edu</a>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">☎</div>
+          <span>(908) 809-9205</span>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">in</div>
+          <a href="https://linkedin.com/in/adityavlolla" target="_blank">linkedin.com/in/adityavlolla</a>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">gh</div>
+          <a href="https://github.com/adityalolla" target="_blank">github.com/adityalolla</a>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right fade-in">
+      <form class="form-grid" onsubmit="return false;">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">Name</label>
+            <input type="text" id="fname" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="femail">Email</label>
+            <input type="email" id="femail" placeholder="your@email.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="ftype">Opportunity Type</label>
+          <select id="ftype">
+            <option value="">Select…</option>
+            <option>Full-time Role</option>
+            <option>Internship</option>
+            <option>Freelance Project</option>
+            <option>Collaboration</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fmsg">Message</label>
+          <textarea id="fmsg" placeholder="Tell me about the role or project…"></textarea>
+        </div>
+        <button class="btn-submit" type="submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AL</div>
+  <ul class="footer-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="https://github.com/adityalolla" target="_blank">GitHub</a></li>
+  </ul>
+  <span class="footer-copy">© 2025 Aditya Lolla</span>
+</footer>
+
+<script>
+  // Intersection Observer for fade-ins
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Nav active state on scroll
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : '';
+    });
+  });
+</script>
+</body>
+</html>
